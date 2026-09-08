@@ -45,6 +45,16 @@ NOT copied: no client quotes exist yet (fabricating them would be deceptive),
 and the firm has no published price list. The same visual slots are filled
 with real content instead ("Situations we help with", "Who we work with").
 
+TASTESKILL PASS (2026-09-08, Preserve mode, .agents/skills/design-taste-frontend):
+audited against the skill, then fixed: real H1 on every route (was missing on
+5), hero split with a real photo instead of fake dashboard widgets, hero copy
+within 2 lines / 20 words, zero eyebrows and micro-labels, one CTA label per
+intent site-wide ("Schedule a Consultation" / "Call 404-822-7947"), dark mode
+via CSS variables (prefers-color-scheme), AA contrast on form placeholders,
+documented radius rule, reduced-motion block, OG image route, zero em dashes.
+Brand (forest / lime / cream, Manrope, IBC mark), routes, nav labels, form
+field names, anchors and legal copy unchanged.
+
 STILL OPEN before a real launch (not code — needs a decision or third party):
 - Contact form has no email provider wired up yet; submissions only log to
   the server console (app/api/contact/route.ts). Needs Resend/SendGrid/SES.

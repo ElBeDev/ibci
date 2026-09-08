@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Check } from "lucide-react";
 import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -49,28 +48,28 @@ const SUPPORT_AREAS = [
 export default function BusinessesPage() {
   return (
     <>
-      <section className="pt-16 pb-20 sm:pt-24 sm:pb-28">
-        <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-          <div>
+      <section className="pt-10 pb-20 sm:pt-16 sm:pb-28">
+        <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
             <SectionHeading
-              eyebrow="For businesses"
+              as="h1"
               size="lg"
-              title="Small business tax & accounting support in Atlanta, GA"
+              title="Small business tax and accounting in Atlanta"
               description="Tax preparation, planning, bookkeeping, and accounting support for small business owners, entrepreneurs, and independent professionals in the Atlanta area."
             />
             <div className="mt-8">
-              <Button href="/contact" variant="lime" size="lg">
-                Talk With Us About Your Business
+              <Button href="/contact" variant="primary" size="lg">
+                Schedule a Consultation
               </Button>
             </div>
           </div>
-          <div className="relative aspect-4/5 overflow-hidden rounded-4xl sm:aspect-5/4">
+          <div className="relative aspect-5/4 overflow-hidden rounded-4xl lg:col-span-5">
             <Image
               src={IMAGES.smallBusiness.src}
               alt={IMAGES.smallBusiness.alt}
               fill
               priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
           </div>
@@ -80,23 +79,16 @@ export default function BusinessesPage() {
       <section className="pb-24 sm:pb-32">
         <Container>
           <SectionHeading
-            eyebrow="How we help"
             title="Organized support for growing businesses"
             description="Whether you're filing for the first time or looking for a more consistent accounting relationship, we work with small businesses throughout Atlanta."
           />
-          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
             {SUPPORT_AREAS.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-3xl border border-cream-300 bg-cream-50 p-6"
-              >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-forest-900 text-lime-400">
-                  <Check size={14} strokeWidth={3} />
-                </span>
-                <h3 className="mt-5 text-lg font-extrabold tracking-tight text-forest-950">
+              <div key={item.title} className="border-t border-cream-300 pt-6">
+                <h3 className="text-lg font-extrabold tracking-tight text-heading">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-500">
+                <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-ink-500">
                   {item.description}
                 </p>
               </div>
@@ -107,7 +99,7 @@ export default function BusinessesPage() {
 
       <section className="pb-24 sm:pb-32">
         <Container>
-          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-forest-900 p-8 text-cream-50 sm:p-12 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-forest-900 p-8 text-paper sm:p-12 lg:grid-cols-2">
             <div className="relative aspect-5/4 overflow-hidden rounded-2xl">
               <Image
                 src={IMAGES.businesses.src}
@@ -118,11 +110,10 @@ export default function BusinessesPage() {
               />
             </div>
             <div>
-              <p className="text-[13px] font-bold text-lime-400">Who we work with</p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Small business owners & independent professionals
+              <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Small business owners and independent professionals
               </h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-cream-50/75">
+              <p className="mt-4 max-w-[65ch] text-[15px] leading-relaxed text-paper/75">
                 We work with sole proprietors, small business owners,
                 entrepreneurs, and independent professionals who want a
                 consistent, knowledgeable point of contact for their tax and
@@ -133,10 +124,7 @@ export default function BusinessesPage() {
         </Container>
       </section>
 
-      <CtaBand
-        title="Let's talk about your business"
-        primaryLabel="Talk With Us About Your Business"
-      />
+      <CtaBand title="Let's talk about your business" />
     </>
   );
 }

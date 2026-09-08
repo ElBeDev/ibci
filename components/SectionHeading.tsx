@@ -1,37 +1,35 @@
 export function SectionHeading({
-  eyebrow,
+  as: Tag = "h2",
   title,
   description,
   align = "left",
   tone = "dark",
   size = "md",
+  className = "",
 }: {
-  eyebrow?: string;
+  as?: "h1" | "h2";
   title: string;
   description?: string;
   align?: "left" | "center";
   tone?: "dark" | "light";
   size?: "md" | "lg";
+  className?: string;
 }) {
   const alignClass = align === "center" ? "mx-auto text-center" : "text-left";
-  const titleColor = tone === "dark" ? "text-forest-950" : "text-cream-50";
-  const descColor = tone === "dark" ? "text-ink-500" : "text-cream-50/70";
-  const eyebrowColor = tone === "dark" ? "text-forest-700" : "text-lime-400";
+  const titleColor = tone === "dark" ? "text-heading" : "text-paper";
+  const descColor = tone === "dark" ? "text-ink-500" : "text-paper/70";
   const titleSize =
     size === "lg"
-      ? "text-4xl sm:text-5xl lg:text-[56px] lg:leading-[1.05]"
-      : "text-3xl sm:text-[40px] sm:leading-[1.1]";
+      ? "text-4xl sm:text-5xl leading-[1.05]"
+      : "text-3xl sm:text-[40px] leading-[1.1]";
 
   return (
-    <div className={`max-w-2xl ${alignClass}`}>
-      {eyebrow && (
-        <p className={`mb-4 text-[13px] font-bold ${eyebrowColor}`}>{eyebrow}</p>
-      )}
-      <h2 className={`font-extrabold tracking-tight ${titleSize} ${titleColor}`}>
+    <div className={`max-w-2xl ${alignClass} ${className}`}>
+      <Tag className={`font-extrabold tracking-tight ${titleSize} ${titleColor}`}>
         {title}
-      </h2>
+      </Tag>
       {description && (
-        <p className={`mt-5 text-base leading-relaxed sm:text-[17px] ${descColor}`}>
+        <p className={`mt-5 max-w-[65ch] text-base leading-relaxed sm:text-[17px] ${descColor}`}>
           {description}
         </p>
       )}

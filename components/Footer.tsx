@@ -24,13 +24,13 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="text-[13px] font-bold text-forest-950">Services</p>
+            <p className="text-[13px] font-bold text-heading">Services</p>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
                   <Link
                     href={`/services#${s.slug}`}
-                    className="text-ink-500 transition-colors hover:text-forest-950"
+                    className="text-ink-500 transition-colors hover:text-heading"
                   >
                     {s.name}
                   </Link>
@@ -40,13 +40,13 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-2">
-            <p className="text-[13px] font-bold text-forest-950">Company</p>
+            <p className="text-[13px] font-bold text-heading">Company</p>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm">
               {COMPANY_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-ink-500 transition-colors hover:text-forest-950"
+                    className="text-ink-500 transition-colors hover:text-heading"
                   >
                     {link.label}
                   </Link>
@@ -56,7 +56,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-2">
-            <p className="text-[13px] font-bold text-forest-950">Office</p>
+            <p className="text-[13px] font-bold text-heading">Office</p>
             <address className="mt-4 text-sm leading-relaxed text-ink-500 not-italic">
               {BUSINESS.addressLine1}
               <br />
@@ -64,7 +64,7 @@ export function Footer() {
             </address>
             <a
               href={`tel:${BUSINESS.phoneTel}`}
-              className="mt-3 inline-block text-sm font-semibold text-forest-950"
+              className="mt-3 inline-block text-sm font-semibold text-heading"
             >
               {BUSINESS.phoneDisplay}
             </a>
@@ -78,7 +78,7 @@ export function Footer() {
           </p>
           <div className="flex gap-6">
             {FOOTER_LEGAL_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="hover:text-forest-950">
+              <Link key={link.href} href={link.href} className="hover:text-heading">
                 {link.label}
               </Link>
             ))}

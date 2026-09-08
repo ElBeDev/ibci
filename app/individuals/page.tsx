@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Check } from "lucide-react";
 import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -40,7 +39,7 @@ const SITUATIONS = [
       "Guidance for independent contractors and sole proprietors navigating self-employment tax obligations.",
   },
   {
-    title: "Estate & trust-related situations",
+    title: "Estate and trust matters",
     description:
       "Support with the individual tax matters that can arise from serving as an executor, trustee, or beneficiary.",
   },
@@ -49,28 +48,28 @@ const SITUATIONS = [
 export default function IndividualsPage() {
   return (
     <>
-      <section className="pt-16 pb-20 sm:pt-24 sm:pb-28">
-        <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-          <div>
+      <section className="pt-10 pb-20 sm:pt-16 sm:pb-28">
+        <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
             <SectionHeading
-              eyebrow="For individuals"
+              as="h1"
               size="lg"
               title="Individual tax preparation in Atlanta, GA"
               description="Personal tax preparation and planning for Atlanta-area individuals who want a professional they can talk to directly about their tax situation."
             />
             <div className="mt-8">
-              <Button href="/contact" variant="lime" size="lg">
-                Schedule a Tax Consultation
+              <Button href="/contact" variant="primary" size="lg">
+                Schedule a Consultation
               </Button>
             </div>
           </div>
-          <div className="relative aspect-4/5 overflow-hidden rounded-4xl sm:aspect-5/4">
+          <div className="relative aspect-5/4 overflow-hidden rounded-4xl lg:col-span-5">
             <Image
               src={IMAGES.individuals.src}
               alt={IMAGES.individuals.alt}
               fill
               priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
           </div>
@@ -80,23 +79,16 @@ export default function IndividualsPage() {
       <section className="pb-24 sm:pb-32">
         <Container>
           <SectionHeading
-            eyebrow="How we help"
             title="Support for every stage of your tax situation"
             description="From a simple annual return to more complex, multi-source filings, we work with individuals throughout Atlanta and the surrounding area."
           />
-          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
             {SITUATIONS.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-3xl border border-cream-300 bg-cream-50 p-6"
-              >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-forest-900 text-lime-400">
-                  <Check size={14} strokeWidth={3} />
-                </span>
-                <h3 className="mt-5 text-lg font-extrabold tracking-tight text-forest-950">
+              <div key={item.title} className="border-t border-cream-300 pt-6">
+                <h3 className="text-lg font-extrabold tracking-tight text-heading">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-500">
+                <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-ink-500">
                   {item.description}
                 </p>
               </div>
@@ -108,11 +100,10 @@ export default function IndividualsPage() {
       <section className="pb-24 sm:pb-32">
         <Container>
           <div className="rounded-3xl bg-lime-400 p-8 sm:p-12">
-            <p className="text-[13px] font-bold text-forest-950">Please note</p>
-            <h2 className="mt-3 max-w-xl text-3xl font-extrabold tracking-tight text-forest-950 sm:text-4xl">
+            <h2 className="max-w-xl text-3xl font-extrabold tracking-tight text-forest-950 sm:text-4xl">
               Personalized guidance, not generic advice
             </h2>
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-forest-900/80">
+            <p className="mt-4 max-w-[65ch] text-[15px] leading-relaxed text-forest-900/80">
               Every individual tax situation is different. Rather than providing
               specific tax advice online, we discuss your circumstances directly
               so any guidance reflects your actual situation.
@@ -121,10 +112,7 @@ export default function IndividualsPage() {
         </Container>
       </section>
 
-      <CtaBand
-        title="Ready to discuss your tax situation?"
-        primaryLabel="Schedule a Tax Consultation"
-      />
+      <CtaBand title="Ready to discuss your tax situation?" />
     </>
   );
 }

@@ -2,16 +2,18 @@ import Link from "next/link";
 import { ReactNode } from "react";
 import { ArrowUpRight, Phone } from "lucide-react";
 
-type Variant = "lime" | "dark" | "outline" | "outline-light";
+type Variant = "primary" | "secondary" | "forest" | "outline" | "outline-light";
 type Size = "md" | "lg";
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-  lime: "bg-lime-400 text-forest-950 hover:bg-lime-500",
-  dark: "bg-forest-900 text-cream-50 hover:bg-forest-800",
+  primary: "bg-lime-400 text-forest-950 hover:bg-lime-500",
+  secondary: "bg-cta text-cta-text hover:bg-cta-hover",
+  // Fixed colors for buttons that sit on lime surfaces in both color schemes.
+  forest: "bg-forest-900 text-paper hover:bg-forest-800",
   outline:
-    "bg-transparent text-ink-900 border border-ink-900/15 hover:border-ink-900/40 hover:bg-ink-900/5",
+    "bg-transparent text-heading border border-ink-900/15 hover:border-ink-900/40 hover:bg-ink-900/5",
   "outline-light":
-    "bg-transparent text-cream-50 border border-cream-50/25 hover:border-cream-50/60 hover:bg-cream-50/10",
+    "bg-transparent text-paper border border-paper/25 hover:border-paper/60 hover:bg-paper/10",
 };
 
 const SIZE_CLASSES: Record<Size, string> = {
@@ -21,7 +23,7 @@ const SIZE_CLASSES: Record<Size, string> = {
 
 export function Button({
   href,
-  variant = "lime",
+  variant = "primary",
   size = "md",
   children,
   className = "",
@@ -38,7 +40,7 @@ export function Button({
   return (
     <Link
       href={href}
-      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-700 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[background-color,border-color,transform] duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
     >
       {isTel && <Phone size={16} strokeWidth={2.25} />}
       {children}

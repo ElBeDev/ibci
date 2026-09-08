@@ -20,7 +20,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 bg-cream-100/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-cream-100/85 backdrop-blur-md">
       <Container className="relative flex h-19 items-center justify-between">
         <Logo />
 
@@ -33,7 +33,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 className={`text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                  active ? "text-forest-950" : "text-ink-500 hover:text-forest-950"
+                  active ? "text-heading" : "text-ink-500 hover:text-heading"
                 }`}
               >
                 {link.label}
@@ -47,13 +47,13 @@ export function Header() {
             href={`tel:${BUSINESS.phoneTel}`}
             aria-label={`Call ${BUSINESS.phoneDisplay}`}
             title={BUSINESS.phoneDisplay}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-900/10 text-forest-950 transition-colors hover:border-ink-900/30"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-900/10 text-heading transition-colors hover:border-ink-900/30 active:scale-[0.98]"
           >
             <Phone size={15} strokeWidth={2.25} />
           </a>
           <Link
             href="/contact"
-            className="rounded-full bg-forest-900 px-5 py-2.5 text-[13px] font-semibold whitespace-nowrap text-cream-50 transition-colors hover:bg-forest-800"
+            className="rounded-full bg-cta px-5 py-2.5 text-[13px] font-semibold whitespace-nowrap text-cta-text transition-colors hover:bg-cta-hover active:scale-[0.98]"
           >
             Schedule a Consultation
           </Link>
@@ -64,7 +64,7 @@ export function Header() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-900/10 text-forest-950 xl:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-900/10 text-heading xl:hidden"
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -78,7 +78,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 text-base font-semibold text-forest-950 hover:bg-cream-200"
+                className="rounded-xl px-3 py-3 text-base font-semibold text-heading hover:bg-cream-200"
               >
                 {link.label}
               </Link>
@@ -87,7 +87,7 @@ export function Header() {
               <a
                 href={`tel:${BUSINESS.phoneTel}`}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-full border border-ink-900/15 px-5 py-3.5 text-sm font-semibold text-forest-950"
+                className="flex items-center justify-center gap-2 rounded-full border border-ink-900/15 px-5 py-3.5 text-sm font-semibold text-heading"
               >
                 <Phone size={16} />
                 Call {BUSINESS.phoneDisplay}
@@ -95,7 +95,7 @@ export function Header() {
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-center rounded-full bg-forest-900 px-5 py-3.5 text-sm font-semibold text-cream-50"
+                className="flex items-center justify-center rounded-full bg-cta px-5 py-3.5 text-sm font-semibold text-cta-text"
               >
                 Schedule a Consultation
               </Link>

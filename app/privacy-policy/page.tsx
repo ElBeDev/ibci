@@ -14,8 +14,7 @@ export default function PrivacyPolicyPage() {
   return (
     <section className="pt-16 pb-24 sm:pt-24 sm:pb-32">
       <Container className="max-w-3xl">
-        <p className="text-[13px] font-bold text-forest-700">Legal</p>
-        <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-forest-950 sm:text-5xl">
+        <h1 className="text-4xl font-extrabold tracking-tight text-heading sm:text-5xl">
           Privacy Policy
         </h1>
         <p className="mt-3 text-sm text-ink-500">Last updated: {LAST_UPDATED}</p>
@@ -31,7 +30,7 @@ export default function PrivacyPolicyPage() {
           </p>
 
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight text-forest-950">
+            <h2 className="text-xl font-extrabold tracking-tight text-heading">
               Information we collect
             </h2>
             <p className="mt-3">
@@ -45,7 +44,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight text-forest-950">
+            <h2 className="text-xl font-extrabold tracking-tight text-heading">
               How we use information
             </h2>
             <p className="mt-3">
@@ -57,7 +56,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight text-forest-950">
+            <h2 className="text-xl font-extrabold tracking-tight text-heading">
               Confidentiality
             </h2>
             <p className="mt-3">
@@ -68,7 +67,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight text-forest-950">
+            <h2 className="text-xl font-extrabold tracking-tight text-heading">
               Contact us
             </h2>
             <p className="mt-3">

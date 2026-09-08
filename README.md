@@ -1,4 +1,4 @@
-# International Business Communications, Inc. — Website
+# International Business Communications, Inc. - Website
 
 Marketing website for International Business Communications, Inc., an Atlanta-based tax preparation, tax planning, and accounting firm. Built with Next.js (App Router), TypeScript, and Tailwind CSS v4.
 
@@ -13,17 +13,17 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Pages
 
-- `/` — Home
-- `/about` — About
-- `/services` — Full services overview
-- `/individuals` — Individual tax services (local SEO landing page)
-- `/businesses` — Business tax & accounting services (local SEO landing page)
-- `/contact` — Contact form, office info, and map
-- `/privacy-policy`, `/terms-of-use` — Legal pages
+- `/` - Home
+- `/about` - About
+- `/services` - Full services overview
+- `/individuals` - Individual tax services (local SEO landing page)
+- `/businesses` - Business tax & accounting services (local SEO landing page)
+- `/contact` - Contact form, office info, and map
+- `/privacy-policy`, `/terms-of-use` - Legal pages
 
 Shared content (business info, nav, services list) lives in `lib/site-data.ts`. Image sources live in `lib/images.ts`.
 
-## Before launch — action items
+## Before launch - action items
 
 1. **Domain**: set `NEXT_PUBLIC_SITE_URL` to the real production domain (used in metadata, sitemap.xml, and robots.txt). It currently falls back to a placeholder.
 2. **Contact form email delivery**: the form at `/contact` posts to `app/api/contact/route.ts`, which currently only logs submissions to the server console. Wire it up to an email provider (e.g. Resend, SendGrid, Amazon SES) before launch so inquiries actually reach the office.
@@ -33,4 +33,4 @@ Shared content (business info, nav, services list) lives in `lib/site-data.ts`. 
 
 ## Deployment
 
-This is a standard Next.js app — deploys cleanly to Vercel (`vercel deploy`) or any Node.js host that supports Next.js.
+This is a standard Next.js app - deploys cleanly to Vercel (`vercel deploy`) or any Node.js host that supports Next.js.

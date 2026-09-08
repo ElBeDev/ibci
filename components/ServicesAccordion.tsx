@@ -9,6 +9,8 @@ import {
   Compass,
   FileText,
   MessageSquareText,
+  Minus,
+  Plus,
   ScrollText,
   type LucideIcon,
 } from "lucide-react";
@@ -36,8 +38,8 @@ export function ServicesAccordion() {
             key={service.slug}
             className={`overflow-hidden rounded-2xl border transition-colors ${
               open
-                ? "border-forest-900 bg-forest-900 text-cream-50"
-                : "border-cream-300 bg-cream-50 text-forest-950 hover:border-ink-900/25"
+                ? "border-cta bg-cta text-cta-text"
+                : "border-cream-300 bg-cream-50 text-heading hover:border-ink-900/25"
             }`}
           >
             <button
@@ -48,27 +50,26 @@ export function ServicesAccordion() {
             >
               <span
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                  open ? "bg-lime-400 text-forest-950" : "bg-cream-200 text-forest-900"
+                  open ? "bg-cta-accent text-cta" : "bg-cream-200 text-heading"
                 }`}
               >
                 <Icon size={17} strokeWidth={2} />
               </span>
               <span className="flex-1 text-[15px] font-bold">{service.name}</span>
-              <span
-                aria-hidden
-                className={`text-lg leading-none ${open ? "text-lime-400" : "text-ink-300"}`}
-              >
-                {open ? "–" : "+"}
-              </span>
+              {open ? (
+                <Minus size={18} strokeWidth={2.25} className="text-cta-accent" />
+              ) : (
+                <Plus size={18} strokeWidth={2.25} className="text-ink-500" />
+              )}
             </button>
             {open && (
-              <div className="px-5 pb-5 pl-[4.25rem]">
-                <p className="text-sm leading-relaxed text-cream-50/75">
+              <div className="px-5 pb-5 pl-17">
+                <p className="text-sm leading-relaxed text-cta-text/75">
                   {service.shortDescription}
                 </p>
                 <Link
                   href={`/services#${service.slug}`}
-                  className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-lime-400 hover:text-lime-300"
+                  className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-cta-accent hover:underline"
                 >
                   View full details
                   <ArrowUpRight size={15} strokeWidth={2.25} />
