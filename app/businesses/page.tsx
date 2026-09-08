@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
+import { Check } from "lucide-react";
 import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
 import { SectionHeading } from "@/components/SectionHeading";
+import { CtaBand } from "@/components/CtaBand";
 import { IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
@@ -14,12 +15,12 @@ export const metadata: Metadata = {
 
 const SUPPORT_AREAS = [
   {
-    title: "Business Tax Preparation",
+    title: "Business tax preparation",
     description:
       "Preparation of business tax returns and supporting schedules, handled with attention to your entity type and situation.",
   },
   {
-    title: "Tax Planning",
+    title: "Tax planning",
     description:
       "Proactive discussions about upcoming decisions and their likely tax impact, so you can plan with more confidence.",
   },
@@ -29,17 +30,17 @@ const SUPPORT_AREAS = [
       "Consistent, organized bookkeeping support to keep your financial records accurate throughout the year.",
   },
   {
-    title: "Accounting Support",
+    title: "Accounting support",
     description:
       "Ongoing accounting assistance to help you understand where your business stands financially.",
   },
   {
-    title: "Financial Organization",
+    title: "Financial organization",
     description:
       "Help bringing structure to recordkeeping that has fallen behind or was never fully organized.",
   },
   {
-    title: "Year-Round Support",
+    title: "Year-round support",
     description:
       "A consistent point of contact for questions, not just a once-a-year filing relationship.",
   },
@@ -48,90 +49,94 @@ const SUPPORT_AREAS = [
 export default function BusinessesPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-navy-950">
-        <Image
-          src={IMAGES.businesses.src}
-          alt={IMAGES.businesses.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-linear-to-r from-navy-950 via-navy-950/95 to-navy-950/70" />
-        <Container className="relative py-20 sm:py-28">
-          <p className="text-xs font-semibold tracking-[0.25em] text-gold-400 uppercase">
-            For Businesses
-          </p>
-          <h1 className="mt-6 max-w-2xl font-serif text-4xl leading-tight text-ivory-50 sm:text-5xl">
-            Small Business Tax & Accounting Support in Atlanta, GA
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory-200/85 sm:text-lg">
-            Tax preparation, planning, bookkeeping, and accounting support
-            for small business owners, entrepreneurs, and independent
-            professionals in the Atlanta area.
-          </p>
-          <div className="mt-10">
-            <Button href="/contact" variant="primary">
-              Talk With Us About Your Business
-            </Button>
+      <section className="pt-16 pb-20 sm:pt-24 sm:pb-28">
+        <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+          <div>
+            <SectionHeading
+              eyebrow="For businesses"
+              size="lg"
+              title="Small business tax & accounting support in Atlanta, GA"
+              description="Tax preparation, planning, bookkeeping, and accounting support for small business owners, entrepreneurs, and independent professionals in the Atlanta area."
+            />
+            <div className="mt-8">
+              <Button href="/contact" variant="lime" size="lg">
+                Talk With Us About Your Business
+              </Button>
+            </div>
+          </div>
+          <div className="relative aspect-4/5 overflow-hidden rounded-4xl sm:aspect-5/4">
+            <Image
+              src={IMAGES.smallBusiness.src}
+              alt={IMAGES.smallBusiness.alt}
+              fill
+              priority
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </Container>
       </section>
 
-      <section className="py-24 sm:py-28">
+      <section className="pb-24 sm:pb-32">
         <Container>
           <SectionHeading
-            eyebrow="How We Help"
-            title="Organized Support for Growing Businesses"
+            eyebrow="How we help"
+            title="Organized support for growing businesses"
             description="Whether you're filing for the first time or looking for a more consistent accounting relationship, we work with small businesses throughout Atlanta."
           />
-          <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SUPPORT_AREAS.map((item) => (
-              <div key={item.title} className="flex gap-3">
-                <CheckCircle2 size={22} className="mt-0.5 shrink-0 text-gold-600" strokeWidth={1.75} />
-                <div>
-                  <h3 className="font-medium text-navy-950">{item.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-500">
-                    {item.description}
-                  </p>
-                </div>
+              <div
+                key={item.title}
+                className="rounded-3xl border border-cream-300 bg-cream-50 p-6"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-forest-900 text-lime-400">
+                  <Check size={14} strokeWidth={3} />
+                </span>
+                <h3 className="mt-5 text-lg font-extrabold tracking-tight text-forest-950">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-500">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>
         </Container>
       </section>
 
-      <section className="bg-ivory-200/60 py-24 sm:py-28">
-        <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-          <div className="relative h-72 overflow-hidden rounded-sm shadow-lifted lg:h-96">
-            <Image
-              src={IMAGES.smallBusiness.src}
-              alt={IMAGES.smallBusiness.alt}
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div>
-            <SectionHeading
-              eyebrow="Who We Work With"
-              title="Small Business Owners & Independent Professionals"
-              description="We work with sole proprietors, small business owners, entrepreneurs, and independent professionals who want a consistent, knowledgeable point of contact for their tax and accounting needs."
-            />
+      <section className="pb-24 sm:pb-32">
+        <Container>
+          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-forest-900 p-8 text-cream-50 sm:p-12 lg:grid-cols-2">
+            <div className="relative aspect-5/4 overflow-hidden rounded-2xl">
+              <Image
+                src={IMAGES.businesses.src}
+                alt={IMAGES.businesses.alt}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div>
+              <p className="text-[13px] font-bold text-lime-400">Who we work with</p>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Small business owners & independent professionals
+              </h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-cream-50/75">
+                We work with sole proprietors, small business owners,
+                entrepreneurs, and independent professionals who want a
+                consistent, knowledgeable point of contact for their tax and
+                accounting needs.
+              </p>
+            </div>
           </div>
         </Container>
       </section>
 
-      <section className="bg-navy-950 py-20">
-        <Container className="flex flex-col items-center gap-6 text-center">
-          <h2 className="font-serif text-3xl text-ivory-50 sm:text-4xl">
-            Let&rsquo;s Talk About Your Business
-          </h2>
-          <Button href="/contact" variant="primary">
-            Talk With Us About Your Business
-          </Button>
-        </Container>
-      </section>
+      <CtaBand
+        title="Let's talk about your business"
+        primaryLabel="Talk With Us About Your Business"
+      />
     </>
   );
 }

@@ -1,55 +1,53 @@
 @import "tailwindcss";
 
-:root {
-  --background: #faf6ec;
-  --foreground: #14181d;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope);
 
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-newsreader);
+  /* Cream — page background */
+  --color-cream-50: #fbfbf8;
+  --color-cream-100: #f4f5f0;
+  --color-cream-200: #eceee6;
+  --color-cream-300: #e0e3d9;
 
-  /* Deep navy — primary brand color */
-  --color-navy-950: #0a1626;
-  --color-navy-900: #0f2238;
-  --color-navy-800: #16324f;
-  --color-navy-700: #1f4266;
-  --color-navy-600: #2b547e;
-  --color-navy-500: #3d6893;
+  /* Forest green — primary dark */
+  --color-forest-950: #0d1d16;
+  --color-forest-900: #14291f;
+  --color-forest-800: #1b3a2c;
+  --color-forest-700: #234b39;
+  --color-forest-600: #2e6349;
 
-  /* Warm ivory — secondary background */
-  --color-ivory-50: #fdfbf6;
-  --color-ivory-100: #faf6ec;
-  --color-ivory-200: #f2ead9;
-  --color-ivory-300: #e8ddc4;
+  /* Lime — accent */
+  --color-lime-200: #eef9c2;
+  --color-lime-300: #e2f39a;
+  --color-lime-400: #d4f068;
+  --color-lime-500: #c3e34c;
 
-  /* Muted gold / bronze — accent */
-  --color-gold-300: #e3cd97;
-  --color-gold-400: #c9a961;
-  --color-gold-500: #b08d3f;
-  --color-gold-600: #93752f;
-  --color-gold-700: #785f27;
+  /* Ink — text */
+  --color-ink-900: #10181a;
+  --color-ink-700: #303c37;
+  --color-ink-500: #5c6a63;
+  --color-ink-300: #9aa59f;
 
-  /* Ink — text on light backgrounds */
-  --color-ink-900: #14181d;
-  --color-ink-700: #383e46;
-  --color-ink-500: #5b6470;
-  --color-ink-300: #939ba5;
-
-  --shadow-soft: 0 1px 2px rgba(15, 34, 56, 0.04), 0 8px 24px -8px rgba(15, 34, 56, 0.12);
-  --shadow-lifted: 0 4px 8px rgba(15, 34, 56, 0.05), 0 20px 40px -12px rgba(15, 34, 56, 0.18);
+  --shadow-card: 0 1px 2px rgba(16, 24, 26, 0.04), 0 12px 32px -12px rgba(16, 24, 26, 0.12);
+  --shadow-float: 0 2px 6px rgba(16, 24, 26, 0.06), 0 24px 48px -16px rgba(16, 24, 26, 0.22);
 }
 
 body {
-  background: var(--color-ivory-100);
+  background: var(--color-cream-100);
   color: var(--color-ink-900);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-gold-300);
-  color: var(--color-navy-950);
+  background: var(--color-lime-400);
+  color: var(--color-forest-950);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

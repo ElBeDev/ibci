@@ -33,6 +33,18 @@ QA. Status tags are inlined throughout this file next to each section.
 
 Legend: [x] built & verified   [~] outside website scope (advisory only)
 
+DESIGN REVISION (2026-09-08, client request): the first pass used the
+navy / ivory / gold + serif direction described in sections 6 and 21. The
+client reviewed it and asked for a bolder, more modern look modeled on a
+fintech-style reference (cream background, deep forest green, lime accent,
+pill buttons, rounded "widget" cards, heavy geometric sans). That direction
+now supersedes the palette/typography notes in sections 6 and 21. Everything
+else in those sections (no cheap icons, no stock cliches, restrained motion)
+still applies. Testimonials and pricing from the reference were deliberately
+NOT copied: no client quotes exist yet (fabricating them would be deceptive),
+and the firm has no published price list. The same visual slots are filled
+with real content instead ("Situations we help with", "Who we work with").
+
 STILL OPEN before a real launch (not code — needs a decision or third party):
 - Contact form has no email provider wired up yet; submissions only log to
   the server console (app/api/contact/route.ts). Needs Resend/SendGrid/SES.

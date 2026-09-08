@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import {
   BookOpenCheck,
   Building2,
-  Calculator,
   Compass,
+  FileText,
   MessageSquareText,
   ScrollText,
   type LucideIcon,
@@ -11,6 +11,7 @@ import {
 import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
 import { SectionHeading } from "@/components/SectionHeading";
+import { CtaBand } from "@/components/CtaBand";
 import { SERVICES, type ServiceSlug } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const ICONS: Record<ServiceSlug, LucideIcon> = {
-  "individual-tax-preparation": Calculator,
+  "individual-tax-preparation": FileText,
   "business-tax-preparation": Building2,
   "tax-planning": Compass,
   "accounting-bookkeeping": BookOpenCheck,
@@ -31,99 +32,86 @@ const ICONS: Record<ServiceSlug, LucideIcon> = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="bg-navy-950 py-20 sm:py-28">
-        <Container>
-          <p className="text-xs font-semibold tracking-[0.25em] text-gold-400 uppercase">
-            Services
-          </p>
-          <h1 className="mt-6 max-w-2xl font-serif text-4xl leading-tight text-ivory-50 sm:text-5xl">
-            Financial Services Built Around Your Needs
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ivory-200/85 sm:text-lg">
-            A full range of tax and accounting services for individuals and
-            businesses in Atlanta, handled with the same professional care
-            from year to year.
-          </p>
+      <section className="pt-16 pb-16 sm:pt-24 sm:pb-20">
+        <Container className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            eyebrow="Services"
+            size="lg"
+            title="Financial services built around your needs"
+            description="A full range of tax and accounting services for individuals and businesses in Atlanta, handled with the same professional care from year to year."
+          />
+          <Button href="/contact" variant="lime" size="lg" className="self-start">
+            Schedule a Consultation
+          </Button>
         </Container>
       </section>
 
-      <section className="py-24 sm:py-28">
-        <Container className="flex flex-col gap-20">
+      <section className="pb-24 sm:pb-32">
+        <Container className="flex flex-col gap-5">
           {SERVICES.map((service, index) => {
             const Icon = ICONS[service.slug];
             return (
-              <div
+              <article
                 key={service.slug}
                 id={service.slug}
-                className="grid scroll-mt-28 grid-cols-1 gap-10 border-b border-navy-900/10 pb-16 last:border-0 last:pb-0 lg:grid-cols-[auto_1fr]"
+                className="grid scroll-mt-24 grid-cols-1 gap-8 rounded-3xl border border-cream-300 bg-cream-50 p-7 sm:p-9 lg:grid-cols-12"
               >
-                <div className="flex items-start gap-4 lg:flex-col lg:items-start">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-navy-950/5 text-navy-900">
-                    <Icon size={26} strokeWidth={1.75} />
-                  </div>
-                  <span className="font-serif text-3xl text-ivory-300 lg:mt-2">
-                    {String(index + 1).padStart(2, "0")}
+                <div className="flex items-center gap-4 lg:col-span-4 lg:flex-col lg:items-start lg:gap-5">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-forest-900 text-lime-400">
+                    <Icon size={20} strokeWidth={2} />
                   </span>
+                  <div>
+                    <p className="text-[12px] font-bold text-ink-300">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-forest-950 sm:text-[28px]">
+                      {service.name}
+                    </h2>
+                  </div>
                 </div>
-                <div>
-                  <h2 className="font-serif text-2xl text-navy-950 sm:text-3xl">
-                    {service.name}
-                  </h2>
-                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-500">
+
+                <div className="lg:col-span-8">
+                  <p className="text-[15px] leading-relaxed text-ink-700">
                     {service.whatItIs}
                   </p>
-
-                  <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
-                    <div>
-                      <p className="text-xs font-semibold tracking-[0.2em] text-gold-600 uppercase">
-                        Who It&rsquo;s For
-                      </p>
-                      <p className="mt-3 text-sm leading-relaxed text-ink-700">
+                  <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <div className="rounded-2xl bg-cream-100 p-5">
+                      <p className="text-[12px] font-bold text-forest-700">Who it&rsquo;s for</p>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-700">
                         {service.whoItsFor}
                       </p>
                     </div>
-                    <div>
-                      <p className="text-xs font-semibold tracking-[0.2em] text-gold-600 uppercase">
-                        Typical Situations
-                      </p>
-                      <ul className="mt-3 flex flex-col gap-2">
+                    <div className="rounded-2xl bg-cream-100 p-5">
+                      <p className="text-[12px] font-bold text-forest-700">Typical situations</p>
+                      <ul className="mt-2 flex flex-col gap-1.5">
                         {service.typicalSituations.map((item) => (
                           <li
                             key={item}
                             className="flex items-start gap-2 text-sm leading-relaxed text-ink-700"
                           >
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" />
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lime-500" />
                             {item}
                           </li>
                         ))}
                       </ul>
                     </div>
                   </div>
-
-                  <div className="mt-8">
-                    <Button href="/contact" variant="ghost">
-                      Discuss Your Situation
+                  <div className="mt-7">
+                    <Button href="/contact" variant="dark" arrow>
+                      Discuss your situation
                     </Button>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </Container>
       </section>
 
-      <section className="bg-ivory-200/60 py-20">
-        <Container className="flex flex-col items-center gap-6 text-center">
-          <SectionHeading
-            title="Not Sure Which Service You Need?"
-            description="A short conversation is often the easiest way to understand what your situation requires."
-            align="center"
-          />
-          <Button href="/contact" variant="primary">
-            Schedule a Consultation
-          </Button>
-        </Container>
-      </section>
+      <CtaBand
+        title="Not sure which service you need?"
+        description="A short conversation is often the easiest way to understand what your situation requires."
+      />
     </>
   );
 }

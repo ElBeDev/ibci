@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
+import { Check } from "lucide-react";
 import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
 import { SectionHeading } from "@/components/SectionHeading";
+import { CtaBand } from "@/components/CtaBand";
 import { IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
@@ -14,32 +15,32 @@ export const metadata: Metadata = {
 
 const SITUATIONS = [
   {
-    title: "Annual Tax Filing",
+    title: "Annual tax filing",
     description:
       "Straightforward, accurate preparation of your yearly federal and state tax return.",
   },
   {
-    title: "Tax Planning",
+    title: "Tax planning",
     description:
       "Forward-looking conversations about your income and deductions, so filing season holds fewer surprises.",
   },
   {
-    title: "Complex Tax Situations",
+    title: "Complex tax situations",
     description:
       "Personalized attention when your filing involves more than a single W-2 and the standard deduction.",
   },
   {
-    title: "Multiple Income Sources",
+    title: "Multiple income sources",
     description:
       "Coordinating W-2 wages, freelance income, investments, and other sources into one accurate return.",
   },
   {
-    title: "Self-Employed Individuals",
+    title: "Self-employed individuals",
     description:
       "Guidance for independent contractors and sole proprietors navigating self-employment tax obligations.",
   },
   {
-    title: "Estate & Trust-Related Situations",
+    title: "Estate & trust-related situations",
     description:
       "Support with the individual tax matters that can arise from serving as an executor, trustee, or beneficiary.",
   },
@@ -48,80 +49,82 @@ const SITUATIONS = [
 export default function IndividualsPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-navy-950">
-        <Image
-          src={IMAGES.individuals.src}
-          alt={IMAGES.individuals.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-linear-to-r from-navy-950 via-navy-950/95 to-navy-950/70" />
-        <Container className="relative py-20 sm:py-28">
-          <p className="text-xs font-semibold tracking-[0.25em] text-gold-400 uppercase">
-            For Individuals
-          </p>
-          <h1 className="mt-6 max-w-2xl font-serif text-4xl leading-tight text-ivory-50 sm:text-5xl">
-            Individual Tax Preparation in Atlanta, GA
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory-200/85 sm:text-lg">
-            Personal tax preparation and planning for Atlanta-area
-            individuals who want a professional they can talk to directly
-            about their tax situation.
-          </p>
-          <div className="mt-10">
-            <Button href="/contact" variant="primary">
-              Schedule a Tax Consultation
-            </Button>
+      <section className="pt-16 pb-20 sm:pt-24 sm:pb-28">
+        <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+          <div>
+            <SectionHeading
+              eyebrow="For individuals"
+              size="lg"
+              title="Individual tax preparation in Atlanta, GA"
+              description="Personal tax preparation and planning for Atlanta-area individuals who want a professional they can talk to directly about their tax situation."
+            />
+            <div className="mt-8">
+              <Button href="/contact" variant="lime" size="lg">
+                Schedule a Tax Consultation
+              </Button>
+            </div>
+          </div>
+          <div className="relative aspect-4/5 overflow-hidden rounded-4xl sm:aspect-5/4">
+            <Image
+              src={IMAGES.individuals.src}
+              alt={IMAGES.individuals.alt}
+              fill
+              priority
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </Container>
       </section>
 
-      <section className="py-24 sm:py-28">
+      <section className="pb-24 sm:pb-32">
         <Container>
           <SectionHeading
-            eyebrow="How We Help"
-            title="Support for Every Stage of Your Tax Situation"
+            eyebrow="How we help"
+            title="Support for every stage of your tax situation"
             description="From a simple annual return to more complex, multi-source filings, we work with individuals throughout Atlanta and the surrounding area."
           />
-          <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SITUATIONS.map((item) => (
-              <div key={item.title} className="flex gap-3">
-                <CheckCircle2 size={22} className="mt-0.5 shrink-0 text-gold-600" strokeWidth={1.75} />
-                <div>
-                  <h3 className="font-medium text-navy-950">{item.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-500">
-                    {item.description}
-                  </p>
-                </div>
+              <div
+                key={item.title}
+                className="rounded-3xl border border-cream-300 bg-cream-50 p-6"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-forest-900 text-lime-400">
+                  <Check size={14} strokeWidth={3} />
+                </span>
+                <h3 className="mt-5 text-lg font-extrabold tracking-tight text-forest-950">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-500">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>
         </Container>
       </section>
 
-      <section className="bg-ivory-200/60 py-24 sm:py-28">
-        <Container className="mx-auto max-w-3xl text-center">
-          <SectionHeading
-            eyebrow="Please Note"
-            title="Personalized Guidance, Not Generic Advice"
-            align="center"
-            description="Every individual tax situation is different. Rather than providing specific tax advice online, we discuss your circumstances directly so any guidance reflects your actual situation."
-          />
+      <section className="pb-24 sm:pb-32">
+        <Container>
+          <div className="rounded-3xl bg-lime-400 p-8 sm:p-12">
+            <p className="text-[13px] font-bold text-forest-950">Please note</p>
+            <h2 className="mt-3 max-w-xl text-3xl font-extrabold tracking-tight text-forest-950 sm:text-4xl">
+              Personalized guidance, not generic advice
+            </h2>
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-forest-900/80">
+              Every individual tax situation is different. Rather than providing
+              specific tax advice online, we discuss your circumstances directly
+              so any guidance reflects your actual situation.
+            </p>
+          </div>
         </Container>
       </section>
 
-      <section className="bg-navy-950 py-20">
-        <Container className="flex flex-col items-center gap-6 text-center">
-          <h2 className="font-serif text-3xl text-ivory-50 sm:text-4xl">
-            Ready to Discuss Your Tax Situation?
-          </h2>
-          <Button href="/contact" variant="primary">
-            Schedule a Tax Consultation
-          </Button>
-        </Container>
-      </section>
+      <CtaBand
+        title="Ready to discuss your tax situation?"
+        primaryLabel="Schedule a Tax Consultation"
+      />
     </>
   );
 }
