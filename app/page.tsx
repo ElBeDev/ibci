@@ -75,7 +75,7 @@ export default function HomePage() {
         <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-8">
             <h1 className="max-w-3xl text-4xl leading-[1.05] font-extrabold tracking-tight text-heading sm:text-5xl">
-              Tax &amp; Accounting Guidance You Can Actually Trust
+              {BUSINESS.legalName}
             </h1>
             <p className="mt-6 max-w-[65ch] text-base leading-relaxed text-ink-500 sm:text-lg">
               Personalized tax preparation, planning, and accounting support for

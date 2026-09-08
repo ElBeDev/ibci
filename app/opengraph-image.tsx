@@ -45,10 +45,11 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <span style={{ fontSize: 64, fontWeight: 800, lineHeight: 1.05, maxWidth: 900 }}>
-            Tax &amp; Accounting Guidance You Can Actually Trust
+            {BUSINESS.legalName}
           </span>
           <span style={{ fontSize: 26, opacity: 0.75 }}>
-            Atlanta, Georgia. Established {BUSINESS.foundedYear}.
+            Tax and accounting services in Atlanta, Georgia. Established{" "}
+            {BUSINESS.foundedYear}.
           </span>
         </div>
       </div>
