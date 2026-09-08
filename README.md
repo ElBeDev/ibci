@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# International Business Communications, Inc. — Website
+
+Marketing website for International Business Communications, Inc., an Atlanta-based tax preparation, tax planning, and accounting firm. Built with Next.js (App Router), TypeScript, and Tailwind CSS v4.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` — Home
+- `/about` — About
+- `/services` — Full services overview
+- `/individuals` — Individual tax services (local SEO landing page)
+- `/businesses` — Business tax & accounting services (local SEO landing page)
+- `/contact` — Contact form, office info, and map
+- `/privacy-policy`, `/terms-of-use` — Legal pages
 
-## Learn More
+Shared content (business info, nav, services list) lives in `lib/site-data.ts`. Image sources live in `lib/images.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+## Before launch — action items
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Domain**: set `NEXT_PUBLIC_SITE_URL` to the real production domain (used in metadata, sitemap.xml, and robots.txt). It currently falls back to a placeholder.
+2. **Contact form email delivery**: the form at `/contact` posts to `app/api/contact/route.ts`, which currently only logs submissions to the server console. Wire it up to an email provider (e.g. Resend, SendGrid, Amazon SES) before launch so inquiries actually reach the office.
+3. **Photography**: images are free-to-use stock photos from Unsplash (see credits in `lib/images.ts`). Replace with real photos of the office, Atlanta, and/or the team when available for a more authentic feel.
+4. **Legal pages**: the Privacy Policy and Terms of Use are standard professional-services boilerplate. Have them reviewed by an attorney before publishing, especially given the sensitivity of tax/financial client data.
+5. **Google Business Profile & local SEO**: keep NAP (Name, Address, Phone) consistent across this site, Google Business Profile, and any directory listings. The site already includes `AccountingService` JSON-LD structured data (`components/LocalBusinessJsonLd.tsx`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This is a standard Next.js app — deploys cleanly to Vercel (`vercel deploy`) or any Node.js host that supports Next.js.

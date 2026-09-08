@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf6ec;
+  --foreground: #14181d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-newsreader);
+
+  /* Deep navy — primary brand color */
+  --color-navy-950: #0a1626;
+  --color-navy-900: #0f2238;
+  --color-navy-800: #16324f;
+  --color-navy-700: #1f4266;
+  --color-navy-600: #2b547e;
+  --color-navy-500: #3d6893;
+
+  /* Warm ivory — secondary background */
+  --color-ivory-50: #fdfbf6;
+  --color-ivory-100: #faf6ec;
+  --color-ivory-200: #f2ead9;
+  --color-ivory-300: #e8ddc4;
+
+  /* Muted gold / bronze — accent */
+  --color-gold-300: #e3cd97;
+  --color-gold-400: #c9a961;
+  --color-gold-500: #b08d3f;
+  --color-gold-600: #93752f;
+  --color-gold-700: #785f27;
+
+  /* Ink — text on light backgrounds */
+  --color-ink-900: #14181d;
+  --color-ink-700: #383e46;
+  --color-ink-500: #5b6470;
+  --color-ink-300: #939ba5;
+
+  --shadow-soft: 0 1px 2px rgba(15, 34, 56, 0.04), 0 8px 24px -8px rgba(15, 34, 56, 0.12);
+  --shadow-lifted: 0 4px 8px rgba(15, 34, 56, 0.05), 0 20px 40px -12px rgba(15, 34, 56, 0.18);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory-100);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-gold-300);
+  color: var(--color-navy-950);
 }
