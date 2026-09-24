@@ -1,5 +1,5 @@
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ibc-atlanta.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.businesscommglobal.com";
 
 export const BUSINESS = {
   legalName: "International Business Communications, Inc.",

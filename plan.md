@@ -58,7 +58,7 @@ field names, anchors and legal copy unchanged.
 STILL OPEN before a real launch (not code — needs a decision or third party):
 - Contact form has no email provider wired up yet; submissions only log to
   the server console (app/api/contact/route.ts). Needs Resend/SendGrid/SES.
-- NEXT_PUBLIC_SITE_URL is a placeholder — set the real domain once purchased.
+- [x] Domain: www.businesscommglobal.com (apex redirects to www), set in lib/site-data.ts.
 - Photography is free stock from Unsplash, not real office/team photos.
 - Privacy Policy / Terms of Use are standard boilerplate — have an attorney
   review before publishing, given this firm handles sensitive financial data.
