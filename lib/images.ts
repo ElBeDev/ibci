@@ -5,6 +5,16 @@ function unsplash(id: string, params = "auto=format&fit=crop&q=80") {
 // Free-to-use Unsplash photos. Photographer credited per Unsplash's license
 // (attribution not required, credited here for provenance/records).
 export const IMAGES = {
+  atlantaDusk: {
+    src: unsplash("1575917649705-5b59aaa12e6b", "auto=format&fit=crop&w=2400&q=80"),
+    alt: "Midtown Atlanta skyline at dusk",
+    credit: "@brxdlxy",
+  },
+  darkCurves: {
+    src: unsplash("1726910133626-9b573eca70ff", "auto=format&fit=crop&w=2000&q=80"),
+    alt: "",
+    credit: "@philipsfuture",
+  },
   heroHome: {
     src: unsplash("1517048676732-d65bc937f952", "auto=format&fit=crop&w=2069&q=80"),
     alt: "Professionals in a modern office consultation",

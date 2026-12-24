@@ -1,22 +1,15 @@
 import Link from "next/link";
+import { BUSINESS } from "@/lib/site-data";
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2.5">
-      <span
-        aria-hidden
-        className="flex h-8 w-8 items-center justify-center rounded-xl bg-forest-900 text-[11px] font-extrabold tracking-tight text-lime-400"
-      >
-        IBC
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className="text-[15px] font-bold tracking-tight text-heading">
-          International Business
-        </span>
-        <span className="text-[11px] font-medium tracking-wide text-ink-500">
-          Communications, Inc.
-        </span>
-      </span>
+    <Link
+      href="/"
+      aria-label={`${BUSINESS.legalName} home`}
+      className="flex flex-col leading-none whitespace-nowrap text-white"
+    >
+      <span className="text-[19px] font-bold tracking-tight">International Business</span>
+      <span className="mt-1 text-[13px] font-normal">Communications, Inc.</span>
     </Link>
   );
 }

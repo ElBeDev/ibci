@@ -14,37 +14,15 @@ export default function OpenGraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
+          justifyContent: "flex-end",
           padding: 72,
-          background: "linear-gradient(180deg, #1b3a2c 0%, #0d1d16 100%)",
-          color: "#fbfbf8",
+          background: "linear-gradient(135deg, #12272b 0%, #020e12 100%)",
+          color: "#ffffff",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 16,
-              background: "#d4f068",
-              color: "#0d1d16",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 20,
-              fontWeight: 800,
-            }}
-          >
-            IBC
-          </div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 26, fontWeight: 700 }}>International Business</span>
-            <span style={{ fontSize: 18, opacity: 0.7 }}>Communications, Inc.</span>
-          </div>
-        </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <span style={{ fontSize: 64, fontWeight: 800, lineHeight: 1.05, maxWidth: 900 }}>
+          <span style={{ fontSize: 72, fontWeight: 400, lineHeight: 1.05, maxWidth: 900 }}>
             {BUSINESS.legalName}
           </span>
           <span style={{ fontSize: 26, opacity: 0.75 }}>

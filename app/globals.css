@@ -1,131 +1,91 @@
 @import "tailwindcss";
 
 /*
-  Token strategy: CSS variables swapped under prefers-color-scheme.
-  Surfaces (cream-*) and text (ink-*, heading, mark) swap. Brand colors
-  (forest-*, lime-*, paper) never swap so the accent stays recognisable.
+  Visual system (light only, by design): near-black "ink" and white surfaces,
+  "sage" bands, "mint" arrow discs, "teal" inner-page heroes, light-weight type.
 
-  Radius rule: buttons and pills are full; inputs 12px (xl); nested tiles
-  16px (2xl); cards 24px (3xl); photos and full-width blocks 32px (4xl).
+  Shape rule: anything clickable as a button is a full pill; everything else
+  (photos, cards, panels, inputs) has square corners.
 
   Z-index scale: header 40, mobile call bar 30. Nothing else is layered.
 */
 
 :root {
-  --cream-50: #fbfbf8;
-  --cream-100: #f4f5f0;
-  --cream-200: #eceee6;
-  --cream-300: #e0e3d9;
-
-  --ink-900: #10181a;
-  --ink-700: #303c37;
-  --ink-500: #5c6a63;
-  --ink-300: #9aa59f;
-
-  --heading: #0d1d16;
-  --mark: #234b39;
-
-  --cta: #14291f;
-  --cta-hover: #1b3a2c;
-  --cta-text: #fbfbf8;
-  --cta-accent: #d4f068;
-
-  --danger: #b91c1c;
-
-  --shadow-rgb: 16 24 26;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --cream-50: #142019;
-    --cream-100: #0e1712;
-    --cream-200: #1a2921;
-    --cream-300: #27392f;
-
-    --ink-900: #f1f3ee;
-    --ink-700: #cfd6d1;
-    --ink-500: #a3ada7;
-    --ink-300: #6f7b75;
-
-    --heading: #f4f6f1;
-    --mark: #d4f068;
-
-    --cta: #f4f6f1;
-    --cta-hover: #e3e7df;
-    --cta-text: #0d1d16;
-    --cta-accent: #234b39;
-
-    --danger: #f87171;
-
-    --shadow-rgb: 0 0 0;
-  }
+  color-scheme: light;
 }
 
 @theme inline {
-  --font-sans: var(--font-manrope);
+  --font-sans: var(--font-figtree);
 
-  --color-cream-50: var(--cream-50);
-  --color-cream-100: var(--cream-100);
-  --color-cream-200: var(--cream-200);
-  --color-cream-300: var(--cream-300);
+  --color-ink: #020e12;
+  --color-ink-soft: #1c272b;
+  --color-body: #2b373b;
+  --color-muted: #5a676b;
+  --color-line: #d5dada;
 
-  --color-ink-900: var(--ink-900);
-  --color-ink-700: var(--ink-700);
-  --color-ink-500: var(--ink-500);
-  --color-ink-300: var(--ink-300);
+  --color-teal: #12272b;
+  --color-sage: #d3d9d6;
+  --color-mint: #dbe5e3;
+  --color-mist: #f5f5f5;
 
-  --color-heading: var(--heading);
-  --color-mark: var(--mark);
+  --color-danger: #ffb4a8;
+}
 
-  --color-cta: var(--cta);
-  --color-cta-hover: var(--cta-hover);
-  --color-cta-text: var(--cta-text);
-  --color-cta-accent: var(--cta-accent);
-
-  --color-paper: #fbfbf8;
-  --color-danger: var(--danger);
-
-  --color-forest-950: #0d1d16;
-  --color-forest-900: #14291f;
-  --color-forest-800: #1b3a2c;
-  --color-forest-700: #234b39;
-  --color-forest-600: #2e6349;
-
-  --color-lime-200: #eef9c2;
-  --color-lime-300: #e2f39a;
-  --color-lime-400: #d4f068;
-  --color-lime-500: #c3e34c;
-
-  --shadow-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.04), 0 12px 32px -12px rgb(var(--shadow-rgb) / 0.14);
-  --shadow-float: 0 2px 6px rgb(var(--shadow-rgb) / 0.06), 0 24px 48px -16px rgb(var(--shadow-rgb) / 0.24);
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--cream-100);
-  color: var(--ink-900);
+  background: #fff;
+  color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 300;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-lime-400);
-  color: var(--color-forest-950);
+  background: var(--color-sage);
+  color: var(--color-ink);
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+/* Hero photo settles in once on load; the copy follows it. */
+@keyframes hero-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.hero-photo {
+  animation: hero-settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-copy > * {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-copy > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+.hero-copy > :nth-child(3) {
+  animation-delay: 0.2s;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation-delay: 0s !important;
   }
 }

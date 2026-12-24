@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/Container";
+import { PageHero } from "@/components/PageHero";
 import { BUSINESS } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -12,14 +13,12 @@ const LAST_UPDATED = "September 2026";
 
 export default function PrivacyPolicyPage() {
   return (
-    <section className="pt-16 pb-24 sm:pt-24 sm:pb-32">
-      <Container className="max-w-3xl">
-        <h1 className="text-4xl font-extrabold tracking-tight text-heading sm:text-5xl">
-          Privacy Policy
-        </h1>
-        <p className="mt-3 text-sm text-ink-500">Last updated: {LAST_UPDATED}</p>
-
-        <div className="mt-10 flex flex-col gap-8 rounded-3xl border border-cream-300 bg-cream-50 p-7 text-[15px] leading-relaxed text-ink-700 sm:p-10">
+    <>
+      <PageHero kicker="Legal" title="Privacy Policy" crumb="Privacy Policy" />
+      <section id="content" className="scroll-mt-20 py-16 lg:py-24">
+        <Container className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+          <p className="text-[17px] text-muted">Last updated: {LAST_UPDATED}</p>
+          <div className="flex flex-col gap-9 text-[17px] leading-[1.6]">
           <p>
             {BUSINESS.legalName} (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or
             &ldquo;our&rdquo;) respects your privacy and is committed to
@@ -30,7 +29,7 @@ export default function PrivacyPolicyPage() {
           </p>
 
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight text-heading">
+            <h2 className="text-2xl">
               Information we collect
             </h2>
             <p className="mt-3">
@@ -44,7 +43,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight text-heading">
+            <h2 className="text-2xl">
               How we use information
             </h2>
             <p className="mt-3">
@@ -56,7 +55,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight text-heading">
+            <h2 className="text-2xl">
               Confidentiality
             </h2>
             <p className="mt-3">
@@ -67,7 +66,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight text-heading">
+            <h2 className="text-2xl">
               Contact us
             </h2>
             <p className="mt-3">
@@ -76,8 +75,9 @@ export default function PrivacyPolicyPage() {
               {BUSINESS.phoneDisplay}.
             </p>
           </div>
-        </div>
-      </Container>
-    </section>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }

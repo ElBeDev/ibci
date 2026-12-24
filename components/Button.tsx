@@ -1,50 +1,64 @@
 import Link from "next/link";
 import { ReactNode } from "react";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 
-type Variant = "primary" | "secondary" | "forest" | "outline" | "outline-light";
-type Size = "md" | "lg";
+export type ButtonVariant = "light" | "dark";
 
-const VARIANT_CLASSES: Record<Variant, string> = {
-  primary: "bg-lime-400 text-forest-950 hover:bg-lime-500",
-  secondary: "bg-cta text-cta-text hover:bg-cta-hover",
-  // Fixed colors for buttons that sit on lime surfaces in both color schemes.
-  forest: "bg-forest-900 text-paper hover:bg-forest-800",
-  outline:
-    "bg-transparent text-heading border border-ink-900/15 hover:border-ink-900/40 hover:bg-ink-900/5",
-  "outline-light":
-    "bg-transparent text-paper border border-paper/25 hover:border-paper/60 hover:bg-paper/10",
+const VARIANT_CLASSES: Record<ButtonVariant, string> = {
+  light: "bg-white text-ink focus-visible:outline-white",
+  dark: "bg-ink text-white focus-visible:outline-ink",
 };
 
-const SIZE_CLASSES: Record<Size, string> = {
-  md: "px-5 py-2.5 text-sm",
-  lg: "px-6 py-3.5 text-[15px]",
-};
+const SHELL =
+  "group inline-flex items-center justify-between gap-7 rounded-full py-1.5 pr-1.5 pl-7 text-[15px] font-medium whitespace-nowrap transition-transform duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-60";
 
+function Disc({ phone = false }: { phone?: boolean }) {
+  const Icon = phone ? Phone : ArrowRight;
+  return (
+    <span
+      aria-hidden
+      className="flex size-12 shrink-0 items-center justify-center rounded-full bg-mint text-ink"
+    >
+      <Icon
+        size={phone ? 18 : 20}
+        strokeWidth={1.5}
+        className={`transition-transform duration-300 ${phone ? "" : "group-hover:translate-x-1"}`}
+      />
+    </span>
+  );
+}
+
+/** Pill with the arrow disc on its right edge. The one button style on the site. */
 export function Button({
   href,
-  variant = "primary",
-  size = "md",
+  variant = "light",
   children,
   className = "",
-  arrow = false,
 }: {
   href: string;
-  variant?: Variant;
-  size?: Size;
+  variant?: ButtonVariant;
   children: ReactNode;
   className?: string;
-  arrow?: boolean;
 }) {
-  const isTel = href.startsWith("tel:");
   return (
-    <Link
-      href={href}
-      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[background-color,border-color,transform] duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
-    >
-      {isTel && <Phone size={16} strokeWidth={2.25} />}
+    <Link href={href} className={`${SHELL} ${VARIANT_CLASSES[variant]} ${className}`}>
       {children}
-      {arrow && <ArrowUpRight size={17} strokeWidth={2.25} />}
+      <Disc phone={href.startsWith("tel:")} />
     </Link>
+  );
+}
+
+export function SubmitButton({
+  disabled,
+  children,
+}: {
+  disabled?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <button type="submit" disabled={disabled} className={`${SHELL} ${VARIANT_CLASSES.light}`}>
+      {children}
+      <Disc />
+    </button>
   );
 }

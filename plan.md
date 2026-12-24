@@ -55,8 +55,18 @@ documented radius rule, reduced-motion block, OG image route, zero em dashes.
 Brand (forest / lime / cream, Manrope, IBC mark), routes, nav labels, form
 field names, anchors and legal copy unchanged.
 
+DESIGN REVISION (2026-12-24, client request): the site now follows the visual
+language of suretax.co, with our own content, photos and copy. It supersedes the
+forest / lime / cream system above. Near-black ink, white, sage and teal; Figtree
+in light weights; full-bleed Atlanta photo hero; heading-left / content-right
+sections; ruled link lists; square photos and panels; pill buttons with an arrow
+disc. Light only by design (the previous dark mode was removed). Not copied from
+the reference because we have no basis for it: awards, "free" consultation,
+opening hours, email address, news articles, tax guide. Routes, nav labels,
+service anchors, form field names and legal copy are unchanged.
+
 STILL OPEN before a real launch (not code — needs a decision or third party):
-- Contact form has no email provider wired up yet; submissions only log to
+- Contact form (now also on the homepage) has no email provider wired up yet; submissions only log to
   the server console (app/api/contact/route.ts). Needs Resend/SendGrid/SES.
 - [x] Domain: www.businesscommglobal.com (apex redirects to www), set in lib/site-data.ts.
 - Photography is free stock from Unsplash, not real office/team photos.

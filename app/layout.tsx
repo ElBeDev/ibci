@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Figtree } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -7,10 +7,10 @@ import { MobileCallBar } from "@/components/MobileCallBar";
 import { LocalBusinessJsonLd } from "@/components/LocalBusinessJsonLd";
 import { SITE_URL } from "@/lib/site-data";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-cream-100 text-ink-900">
+    <html lang="en" className={`${figtree.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-white text-ink">
         <LocalBusinessJsonLd />
         <Header />
         <main className="flex-1">{children}</main>
